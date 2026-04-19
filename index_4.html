@@ -1,0 +1,3142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Activating 25% Mobility · HRD Workshop</title>
+<meta name="description" content="A three-hour facilitated session on activating 25% talent mobility.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;0,9..144,900;1,9..144,400;1,9..144,500;1,9..144,600&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ink: #1A1511;
+  --ink-soft: #3D342C;
+  --ink-mute: #7A6F65;
+  --cream: #F7F0E3;
+  --cream-deep: #ECE0C8;
+  --cream-card: #FDF9EE;
+  --terracotta: #C16344;
+  --terracotta-deep: #8C3E23;
+  --terracotta-soft: #E8B8A5;
+  --gold: #B8923C;
+  --gold-soft: #E6D4A6;
+  --sage: #5E7561;
+  --sage-soft: #B5C4B0;
+  --line: #D4C4A6;
+  --line-soft: #E8DEC9;
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Instrument Sans', -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --max-content: 1400px;
+  --pad-x: clamp(2rem, 6vw, 6rem);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  background: var(--cream);
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: clamp(17px, 1.2vw, 20px);
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--cream);
+  overflow-x: hidden;
+  font-feature-settings: "ss01", "cv01";
+}
+
+/* ========= PROGRESS BAR ========= */
+.progress-bar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: rgba(26, 21, 17, 0.06);
+  z-index: 100;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--terracotta), var(--gold));
+  width: 0%;
+  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ========= TOP CHROME ========= */
+.chrome-top {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 50;
+  padding: 1.2rem var(--pad-x);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+.chrome-top > * { pointer-events: auto; }
+
+.chrome-title {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  font-style: italic;
+}
+.chrome-title span { color: var(--terracotta); font-style: normal; font-weight: 600; }
+
+.phase-indicator {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--cream);
+}
+
+/* ========= SIDE NAVIGATION ========= */
+.nav-toggle {
+  position: fixed;
+  top: 1rem; right: var(--pad-x);
+  z-index: 60;
+  width: 44px; height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--cream-card);
+  color: var(--ink);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  display: none;
+  align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.nav-toggle:hover { background: var(--terracotta); color: var(--cream); border-color: var(--terracotta); }
+
+.side-nav {
+  position: fixed;
+  top: 50%;
+  right: 2rem;
+  transform: translateY(-50%);
+  z-index: 40;
+  padding: 1rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+.nav-dot {
+  width: 28px; height: 4px;
+  background: var(--line);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  border: none;
+  padding: 0;
+}
+.nav-dot:hover { width: 36px; background: var(--ink-mute); }
+.nav-dot.active { background: var(--terracotta); width: 40px; }
+.nav-dot .label {
+  position: absolute;
+  right: calc(100% + 0.8rem);
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  white-space: nowrap;
+  background: var(--cream-card);
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  border: 1px solid var(--line-soft);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.nav-dot:hover .label, .nav-dot.active .label { opacity: 1; }
+
+/* ========= BOTTOM CONTROLS ========= */
+.controls {
+  position: fixed;
+  bottom: 1.5rem;
+  left: var(--pad-x);
+  z-index: 50;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-mute);
+}
+.ctrl-btn {
+  width: 40px; height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--cream-card);
+  color: var(--ink);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  display: flex;
+  align-items: center; justify-content: center;
+  transition: all 0.2s;
+  font-size: 1.1rem;
+}
+.ctrl-btn:hover { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+.ctrl-hint { margin-left: 0.5rem; opacity: 0.6; }
+
+/* ========= SECTIONS ========= */
+main { display: block; }
+
+section {
+  min-height: 100vh;
+  padding: 6rem var(--pad-x) 5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  max-width: 100vw;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.eyebrow::before {
+  content: "";
+  width: 2rem;
+  height: 1px;
+  background: var(--terracotta);
+}
+.eyebrow.sage { color: var(--sage); }
+.eyebrow.sage::before { background: var(--sage); }
+.eyebrow.gold { color: var(--gold); }
+.eyebrow.gold::before { background: var(--gold); }
+
+h1.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(3.5rem, 9vw, 9rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  font-variation-settings: "opsz" 144, "SOFT" 50;
+  color: var(--ink);
+}
+h1.display em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--terracotta);
+  font-variation-settings: "opsz" 144;
+}
+
+h2.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 6vw, 5.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+h2.display em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--terracotta);
+}
+
+h3.chapter {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-style: italic;
+  font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.lede {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.2vw, 2rem);
+  line-height: 1.35;
+  font-weight: 400;
+  color: var(--ink-soft);
+  max-width: 58ch;
+}
+
+.subtle {
+  font-size: 1rem;
+  color: var(--ink-mute);
+  line-height: 1.5;
+}
+
+/* ========= COVER ========= */
+#welcome {
+  background:
+    radial-gradient(ellipse at 20% 30%, rgba(193, 99, 68, 0.08), transparent 60%),
+    radial-gradient(ellipse at 80% 70%, rgba(184, 146, 60, 0.07), transparent 60%),
+    var(--cream);
+}
+.cover-layout {
+  max-width: var(--max-content);
+  margin: 0 auto;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+.cover-meta {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+.cover-meta span { display: flex; align-items: center; gap: 0.5rem; }
+.cover-meta span::before {
+  content: "";
+  width: 6px; height: 6px;
+  background: var(--terracotta);
+  border-radius: 50%;
+}
+.cover-meta span:first-child::before { display: none; }
+
+.cover-sub {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.3rem, 2.2vw, 1.9rem);
+  color: var(--ink-soft);
+  margin-top: 2rem;
+  max-width: 48ch;
+  line-height: 1.3;
+}
+
+.cover-footer {
+  margin-top: 4rem;
+  display: flex;
+  gap: 3rem;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+.cover-credits {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+.cover-credits strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  font-weight: 500;
+  margin-bottom: 0.3rem;
+}
+
+.btn-begin {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1.2rem 2rem;
+  background: var(--ink);
+  color: var(--cream);
+  border: none;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  text-decoration: none;
+}
+.btn-begin:hover {
+  background: var(--terracotta);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -10px rgba(193, 99, 68, 0.4);
+}
+.btn-begin .arrow {
+  font-family: var(--font-mono);
+  transition: transform 0.3s;
+}
+.btn-begin:hover .arrow { transform: translateX(4px); }
+
+/* ========= FLOW TIMELINE ========= */
+#flow { background: var(--cream-deep); }
+.flow-wrap {
+  max-width: var(--max-content);
+  width: 100%;
+  margin: 0 auto;
+}
+.flow-timeline {
+  margin-top: 3.5rem;
+  display: grid;
+  grid-template-columns: 20fr 65fr 10fr 70fr 15fr;
+  gap: 2px;
+  height: 180px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px -15px rgba(26, 21, 17, 0.15);
+}
+.flow-block {
+  padding: 1.5rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  border: none;
+  text-align: left;
+  font-family: var(--font-body);
+  color: inherit;
+  position: relative;
+  overflow: hidden;
+}
+.flow-block .phase-num {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  opacity: 0.6;
+}
+.flow-block .phase-name {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 500;
+  line-height: 1.1;
+}
+.flow-block .phase-time {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  opacity: 0.7;
+}
+.flow-block:hover { transform: translateY(-3px); filter: brightness(1.08); }
+
+.flow-block.opening { background: var(--sage); color: #fff; }
+.flow-block.part1 { background: var(--terracotta); color: #fff; }
+.flow-block.break { background: var(--cream-card); color: var(--ink); }
+.flow-block.part2 { background: var(--terracotta-deep); color: #fff; }
+.flow-block.close { background: var(--gold); color: var(--ink); }
+
+.flow-markers {
+  display: grid;
+  grid-template-columns: 20fr 65fr 10fr 70fr 15fr;
+  gap: 2px;
+  margin-top: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-mute);
+  letter-spacing: 0.1em;
+}
+.flow-markers span { padding-left: 1.2rem; }
+
+.flow-legend {
+  margin-top: 3rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+.flow-legend-item {
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}
+.flow-legend-item .num {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: var(--terracotta);
+}
+.flow-legend-item .title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.1rem;
+  margin: 0.3rem 0 0.5rem;
+  color: var(--ink);
+}
+.flow-legend-item .desc {
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  line-height: 1.4;
+}
+
+/* ========= RECOGNITION / QUOTE SECTION ========= */
+#recognition {
+  background:
+    linear-gradient(180deg, transparent, rgba(193, 99, 68, 0.04) 100%),
+    var(--cream);
+}
+
+/* ========= OPENING MOMENT (participant slide) ========= */
+#opening {
+  background:
+    radial-gradient(ellipse at 30% 40%, rgba(193, 99, 68, 0.06), transparent 60%),
+    radial-gradient(ellipse at 75% 75%, rgba(184, 146, 60, 0.05), transparent 55%),
+    var(--cream);
+}
+.opening-moment {
+  max-width: var(--max-content);
+  margin: 0 auto;
+  width: 100%;
+}
+.thank-you {
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 13vw, 13rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  margin: 1.5rem 0 4rem;
+  font-variation-settings: "opsz" 144, "SOFT" 60;
+}
+.thank-you em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--terracotta);
+}
+.opening-body {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+  padding-top: 3rem;
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 900px) {
+  .opening-body { grid-template-columns: 1fr; gap: 2.5rem; }
+}
+.opening-stat .stat-big {
+  font-family: var(--font-display);
+  font-size: clamp(7rem, 14vw, 13rem);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--terracotta);
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  font-variation-settings: "opsz" 144;
+}
+.opening-stat .stat-big sup {
+  font-size: 0.45em;
+  color: var(--gold);
+  font-weight: 500;
+  vertical-align: super;
+  top: -0.2em;
+  font-style: normal;
+}
+.opening-stat .stat-label {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.2rem, 1.8vw, 1.6rem);
+  color: var(--ink);
+  margin-top: 0.8rem;
+  line-height: 1.2;
+  font-weight: 500;
+}
+.opening-stat .stat-sub {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--ink-mute);
+  margin-top: 0.6rem;
+  max-width: 32ch;
+  line-height: 1.4;
+}
+.opening-pivot p {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.8vw, 2.4rem);
+  line-height: 1.2;
+  color: var(--ink);
+  font-weight: 400;
+  max-width: 22ch;
+}
+.opening-pivot em {
+  color: var(--terracotta);
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* ========= FOUNDATION / SCAFFOLDING REFRESHER ========= */
+#foundation { background: var(--cream-deep); }
+.foundation-wrap {
+  max-width: var(--max-content);
+  margin: 0 auto;
+  width: 100%;
+}
+.foundation-grid {
+  margin-top: 3rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.2rem;
+}
+.foundation-card {
+  background: var(--cream-card);
+  padding: 1.6rem 1.4rem;
+  border-radius: 3px;
+  border-top: 3px solid var(--terracotta);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: transform 0.25s;
+}
+.foundation-card:hover { transform: translateY(-3px); }
+.foundation-card:nth-child(2) { border-top-color: var(--sage); }
+.foundation-card:nth-child(3) { border-top-color: var(--gold); }
+.foundation-card:nth-child(4) { border-top-color: var(--terracotta-deep); }
+.foundation-card:nth-child(5) { border-top-color: var(--ink-soft); }
+.foundation-card:nth-child(6) { border-top-color: var(--gold); }
+.foundation-card .fc-num {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  color: var(--terracotta);
+  text-transform: uppercase;
+}
+.foundation-card .fc-name {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--ink);
+  font-style: italic;
+  line-height: 1.2;
+}
+.foundation-card .fc-desc {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  line-height: 1.4;
+}
+.foundation-card.soon {
+  background: var(--cream);
+  border: 1px dashed var(--gold);
+  border-top: 3px solid var(--gold);
+}
+.foundation-card .fc-badge {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  color: var(--terracotta-deep);
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+  background: var(--gold-soft);
+  border-radius: 999px;
+  align-self: flex-start;
+}
+.quote-block {
+  max-width: 1000px;
+  margin: 0 auto;
+  width: 100%;
+}
+.quote-mark {
+  font-family: var(--font-display);
+  font-size: clamp(8rem, 16vw, 14rem);
+  line-height: 0.7;
+  color: var(--terracotta);
+  font-weight: 400;
+  opacity: 0.18;
+  font-style: italic;
+  margin-bottom: -1rem;
+  display: block;
+}
+.quote-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.4vw, 2.1rem);
+  line-height: 1.4;
+  font-weight: 400;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.quote-text p { margin-bottom: 1.3rem; }
+.quote-text p:last-child { margin-bottom: 0; }
+.quote-text em {
+  font-weight: 500;
+  font-style: italic;
+  color: var(--terracotta-deep);
+}
+.quote-text strong {
+  font-weight: 600;
+  font-style: normal;
+  color: var(--ink);
+}
+.quote-anchor {
+  margin-top: 3rem;
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+.anchor-chip {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-mute);
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--cream-card);
+}
+.anchor-chip.hero {
+  background: var(--ink);
+  color: var(--cream);
+  border-color: var(--ink);
+}
+
+/* ========= PULSE CHECK (temperature) ========= */
+.pulse-wrap {
+  max-width: var(--max-content);
+  margin: 0 auto;
+  width: 100%;
+}
+.pulse-question {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.2vw, 3rem);
+  line-height: 1.15;
+  font-weight: 400;
+  color: var(--ink);
+  max-width: 22ch;
+  margin-bottom: 3rem;
+  font-style: italic;
+}
+.pulse-scale {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: clamp(0.8rem, 2vw, 2rem);
+  margin-bottom: 3rem;
+}
+.pulse-btn {
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: var(--cream);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  font-family: var(--font-display);
+  color: var(--ink);
+  padding: 0;
+}
+.pulse-btn .num {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 500;
+  line-height: 1;
+  font-variation-settings: "opsz" 144;
+}
+.pulse-btn .label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 400;
+  color: var(--ink-mute);
+}
+.pulse-btn[data-value="1"] { opacity: 0.55; }
+.pulse-btn[data-value="2"] { opacity: 0.70; }
+.pulse-btn[data-value="3"] { opacity: 0.82; }
+.pulse-btn[data-value="4"] { opacity: 0.92; background: var(--terracotta-soft); }
+.pulse-btn[data-value="5"] { background: var(--terracotta); color: var(--cream); border-color: var(--terracotta); }
+.pulse-btn[data-value="5"] .label { color: var(--cream); opacity: 0.8; }
+
+.pulse-btn:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 12px 30px -12px rgba(26, 21, 17, 0.25); }
+.pulse-btn:active { transform: translateY(-2px) scale(0.98); }
+.pulse-btn .count {
+  position: absolute;
+  top: -0.6rem; right: -0.6rem;
+  background: var(--ink);
+  color: var(--cream);
+  min-width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 0 0.5rem;
+  box-shadow: 0 4px 12px -4px rgba(26, 21, 17, 0.4);
+  opacity: 0;
+  transform: scale(0);
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.5, 1.2);
+}
+.pulse-btn.has-votes .count { opacity: 1; transform: scale(1); }
+.pulse-btn.just-clicked { animation: pulse-bump 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes pulse-bump {
+  0% { transform: scale(1); }
+  40% { transform: translateY(-8px) scale(1.08); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+.pulse-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.8rem;
+  height: 140px;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+.pulse-bar {
+  flex: 1;
+  background: var(--terracotta-soft);
+  border-radius: 6px 6px 0 0;
+  position: relative;
+  transition: height 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  min-height: 2px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 0.3rem;
+}
+.pulse-bar[data-bar="5"] { background: var(--terracotta); }
+.pulse-bar[data-bar="4"] { background: var(--terracotta); opacity: 0.75; }
+.pulse-bar .label {
+  position: absolute;
+  bottom: -1.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--ink-mute);
+}
+
+.pulse-meta {
+  margin-top: 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.pulse-stats {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-mute);
+  text-transform: uppercase;
+}
+.pulse-stats strong {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--terracotta);
+  letter-spacing: 0;
+  text-transform: none;
+  margin: 0 0.3rem;
+}
+.btn-subtle {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  background: transparent;
+  border: 1px solid var(--line);
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-subtle:hover { color: var(--ink); border-color: var(--ink); }
+
+/* ========= REFRAME (THE ONE SLIDE) ========= */
+#reframe { background: var(--ink); color: var(--cream); }
+#reframe .eyebrow { color: var(--gold-soft); }
+#reframe .eyebrow::before { background: var(--gold-soft); }
+
+.reframe-wrap {
+  max-width: var(--max-content);
+  margin: 0 auto;
+  width: 100%;
+}
+.reframe-points {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 3rem;
+  margin-top: 4rem;
+}
+.reframe-point {
+  border-top: 1px solid rgba(247, 240, 227, 0.2);
+  padding-top: 1.5rem;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.reframe-point:nth-child(1) { animation-delay: 0.1s; }
+.reframe-point:nth-child(2) { animation-delay: 0.35s; }
+.reframe-point:nth-child(3) { animation-delay: 0.6s; }
+
+@keyframes fade-up {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.reframe-num {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-style: italic;
+  color: var(--gold);
+  margin-bottom: 0.8rem;
+  font-weight: 500;
+}
+.reframe-headline {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  line-height: 1.05;
+  font-weight: 400;
+  margin-bottom: 1rem;
+  letter-spacing: -0.02em;
+}
+.reframe-headline em { font-style: italic; color: var(--gold-soft); }
+.reframe-body {
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: rgba(247, 240, 227, 0.85);
+}
+
+.reframe-closer {
+  margin-top: 5rem;
+  padding: 2rem 0 0;
+  border-top: 1px solid rgba(247, 240, 227, 0.2);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.3rem, 2.2vw, 1.9rem);
+  color: var(--gold-soft);
+  line-height: 1.35;
+  max-width: 60ch;
+}
+
+/* ========= STAKES / PAIR DISCUSSION ========= */
+.two-question {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 2.5rem;
+  margin-top: 3rem;
+}
+.question-card {
+  background: var(--cream-card);
+  padding: 2.5rem;
+  border-radius: 4px;
+  border-left: 3px solid var(--terracotta);
+  position: relative;
+}
+.question-card.soft { border-left-color: var(--sage); }
+.question-card .q-num {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: var(--terracotta);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.question-card.soft .q-num { color: var(--sage); }
+.question-card .q-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2vw, 1.8rem);
+  line-height: 1.2;
+  font-weight: 400;
+  color: var(--ink);
+  font-style: italic;
+}
+
+.ground-rules {
+  margin-top: 3.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+.ground-rule {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--ink);
+  line-height: 1.4;
+  display: flex;
+  gap: 0.8rem;
+  align-items: flex-start;
+}
+.ground-rule::before {
+  content: attr(data-num);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--terracotta);
+  padding-top: 0.3rem;
+  letter-spacing: 0.1em;
+}
+
+/* ========= PITCH QUESTIONS (FOUR) ========= */
+#pitch-setup { background: var(--cream-deep); }
+.pitch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-top: 3.5rem;
+  max-width: var(--max-content);
+  margin-left: auto;
+  margin-right: auto;
+}
+.pitch-q {
+  position: relative;
+  padding: 2rem 1.5rem 1.5rem;
+  background: var(--cream-card);
+  border-radius: 2px;
+  box-shadow: 0 10px 30px -18px rgba(26, 21, 17, 0.15);
+  transition: transform 0.3s;
+}
+.pitch-q:hover { transform: translateY(-4px); }
+.pitch-q .big-num {
+  position: absolute;
+  top: -1.5rem; left: 1.5rem;
+  font-family: var(--font-display);
+  font-size: 5rem;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--terracotta);
+  line-height: 1;
+  opacity: 0.9;
+}
+.pitch-q .text {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.5vw, 1.45rem);
+  line-height: 1.25;
+  font-weight: 400;
+  color: var(--ink);
+  margin-top: 2.5rem;
+  font-style: italic;
+}
+
+.pitch-instructions {
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: flex-end;
+}
+.pitch-rule {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 1.8vw, 1.6rem);
+  font-style: italic;
+  font-weight: 500;
+  color: var(--ink);
+  max-width: 50ch;
+  line-height: 1.3;
+}
+.pitch-rule strong { color: var(--terracotta); font-weight: 600; }
+
+/* ========= LIVE PITCH TIMER ========= */
+#pitches { background: var(--cream); }
+.timer-stage {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  text-align: center;
+}
+.timer-stage .eyebrow {
+  justify-content: center;
+}
+.pitch-progress {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  letter-spacing: 0.15em;
+  color: var(--ink-mute);
+  margin: 1rem 0 2rem;
+}
+.pitch-progress .current {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 2rem;
+  font-weight: 500;
+  color: var(--terracotta);
+  margin: 0 0.3rem;
+  letter-spacing: 0;
+}
+.mega-timer {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(8rem, 20vw, 18rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  font-variation-settings: "opsz" 144;
+  font-feature-settings: "tnum";
+  margin: 1rem 0;
+  transition: color 0.3s;
+}
+.mega-timer.warning { color: var(--gold); }
+.mega-timer.critical { color: var(--terracotta); animation: pulse 0.8s ease-in-out infinite; }
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+.mega-timer.done { color: var(--terracotta-deep); }
+
+.timer-bar {
+  height: 6px;
+  background: var(--cream-deep);
+  border-radius: 3px;
+  overflow: hidden;
+  margin: 0 auto 2rem;
+  max-width: 720px;
+}
+.timer-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--sage), var(--gold), var(--terracotta));
+  transform-origin: left;
+  transform: scaleX(1);
+  transition: transform 1s linear;
+}
+
+.timer-controls {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+.timer-btn {
+  padding: 0.9rem 1.8rem;
+  background: var(--ink);
+  color: var(--cream);
+  border: none;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.timer-btn:hover { background: var(--terracotta); transform: translateY(-2px); }
+.timer-btn.ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.timer-btn.ghost:hover { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+.timer-btn.accent { background: var(--terracotta); }
+.timer-btn.accent:hover { background: var(--terracotta-deep); }
+
+.timer-presets {
+  margin-top: 1.5rem;
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.preset-btn {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  padding: 0.5rem 0.9rem;
+  background: transparent;
+  color: var(--ink-mute);
+  border: 1px solid var(--line-soft);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.preset-btn:hover { color: var(--ink); border-color: var(--ink-mute); }
+.preset-btn.active { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+
+/* ========= VOTING ========= */
+#voting { background: var(--cream-deep); }
+.vote-stage {
+  max-width: 1000px;
+  margin: 0 auto;
+  width: 100%;
+  text-align: center;
+}
+.vote-dots {
+  margin: 3rem 0;
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+}
+.vote-dot {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: var(--terracotta);
+  box-shadow: 0 8px 20px -8px rgba(193, 99, 68, 0.4);
+  animation: dot-bounce 1.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.vote-dot:nth-child(2) { animation-delay: 0.15s; }
+.vote-dot:nth-child(3) { animation-delay: 0.3s; }
+@keyframes dot-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+.vote-rules {
+  margin-top: 3rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+  text-align: left;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.vote-rule {
+  padding: 1.5rem;
+  background: var(--cream-card);
+  border-top: 3px solid var(--terracotta);
+  border-radius: 2px;
+}
+.vote-rule .n {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  color: var(--terracotta);
+  text-transform: uppercase;
+}
+.vote-rule .t {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-style: italic;
+  margin: 0.5rem 0 0;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+/* ========= TOP FIVE CAPTURE ========= */
+.top-five-capture {
+  display: grid;
+  gap: 1rem;
+  max-width: 900px;
+  margin: 3rem auto 0;
+}
+.top-five-row {
+  display: grid;
+  grid-template-columns: 4rem 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 0.8rem;
+  background: var(--cream-card);
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+.top-five-row:focus-within {
+  background: var(--cream);
+  box-shadow: 0 0 0 2px var(--terracotta);
+}
+.top-five-row .tf-num {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 2rem;
+  color: var(--terracotta);
+  text-align: center;
+  font-weight: 500;
+}
+.top-five-row input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  color: var(--ink);
+  padding: 0.5rem 0;
+  outline: none;
+}
+.top-five-row input::placeholder { color: var(--ink-mute); font-style: italic; }
+
+/* ========= BREAK ========= */
+#break { background: var(--sage); color: var(--cream); }
+#break .eyebrow { color: var(--gold-soft); }
+#break .eyebrow::before { background: var(--gold-soft); }
+.break-content {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+  width: 100%;
+}
+.break-timer {
+  font-family: var(--font-display);
+  font-weight: 200;
+  font-size: clamp(10rem, 25vw, 22rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: var(--cream);
+  font-variation-settings: "opsz" 144;
+  font-feature-settings: "tnum";
+  margin: 2rem 0;
+}
+.break-note {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+  color: var(--gold-soft);
+  max-width: 40ch;
+  margin: 0 auto;
+  line-height: 1.3;
+}
+
+/* ========= GROUPS / WORKSHEET ========= */
+#groups .eyebrow { color: var(--terracotta-deep); }
+
+.groups-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-top: 3rem;
+}
+.group-card {
+  background: var(--cream-card);
+  padding: 1.5rem 1.2rem;
+  border-radius: 2px;
+  border-top: 4px solid var(--terracotta);
+}
+.group-card:nth-child(2) { border-top-color: var(--sage); }
+.group-card:nth-child(3) { border-top-color: var(--gold); }
+.group-card:nth-child(4) { border-top-color: var(--terracotta-deep); }
+.group-card:nth-child(5) { border-top-color: var(--ink-soft); }
+.group-card .g-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  color: var(--terracotta);
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+}
+.group-card .g-idea {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--ink);
+  line-height: 1.25;
+  min-height: 2.5em;
+}
+
+.group-setup {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+.setup-rule {
+  font-size: 1rem;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.setup-rule strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  color: var(--terracotta);
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+
+/* ========= SIX QUESTIONS WORKSHEET ========= */
+#worksheet { background: var(--cream); }
+.worksheet-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2rem;
+  max-width: var(--max-content);
+  margin: 0 auto 3rem;
+  width: 100%;
+}
+.ws-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+  max-width: var(--max-content);
+  margin: 0 auto;
+  width: 100%;
+}
+.ws-card {
+  background: var(--cream-card);
+  padding: 2rem 1.8rem;
+  border-radius: 4px;
+  border-left: 3px solid var(--terracotta);
+  position: relative;
+}
+.ws-card .n {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 3rem;
+  font-weight: 500;
+  color: var(--terracotta);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+.ws-card .t {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 0.8rem;
+  line-height: 1.2;
+}
+.ws-card .p {
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+.ws-card .tip {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  color: var(--sage);
+  font-style: normal;
+}
+
+/* ========= INTEGRATION DIAGRAM ========= */
+#integration { background: var(--cream-deep); }
+.integration-wrap {
+  max-width: var(--max-content);
+  margin: 0 auto;
+  width: 100%;
+}
+.integration-map {
+  margin-top: 3rem;
+  padding: 3rem 2rem;
+  background: var(--cream-card);
+  border-radius: 4px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+@media (max-width: 900px) {
+  .integration-map { grid-template-columns: 1fr; }
+}
+.int-col h4 {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  color: var(--terracotta);
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+}
+.int-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+.int-list li {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--ink);
+  padding: 0.7rem 1rem;
+  background: var(--cream);
+  border-radius: 3px;
+  border-left: 2px solid var(--terracotta);
+}
+.int-connector {
+  font-family: var(--font-mono);
+  font-size: 2rem;
+  color: var(--gold);
+  text-align: center;
+  font-weight: 300;
+}
+@media (max-width: 900px) {
+  .int-connector { transform: rotate(90deg); }
+}
+.integration-closer {
+  margin-top: 3rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
+  color: var(--terracotta-deep);
+  text-align: center;
+  line-height: 1.3;
+  max-width: 60ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ========= COMMITMENT CARD (interactive) ========= */
+#commitment { background: var(--cream); }
+.commit-wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  width: 100%;
+}
+.commit-form {
+  margin-top: 3rem;
+  background: var(--cream-card);
+  padding: clamp(2rem, 4vw, 3.5rem);
+  border-radius: 6px;
+  box-shadow: 0 20px 50px -30px rgba(26, 21, 17, 0.2);
+  border: 1px solid var(--line-soft);
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+@media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+
+.field label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  color: var(--ink-mute);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+.field input, .field textarea {
+  width: 100%;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-bottom: 2px solid var(--line);
+  padding: 0.9rem 1.1rem;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  color: var(--ink);
+  border-radius: 3px;
+  outline: none;
+  transition: all 0.2s;
+  resize: vertical;
+}
+.field textarea { min-height: 110px; line-height: 1.5; }
+.field input:focus, .field textarea:focus {
+  border-color: var(--terracotta);
+  border-bottom-color: var(--terracotta);
+  background: var(--cream-card);
+}
+
+.commit-section {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+.commit-section h4 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--terracotta);
+  margin-bottom: 0.3rem;
+  font-style: italic;
+}
+.commit-section .hint {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--ink-mute);
+  font-style: italic;
+  margin-bottom: 1rem;
+}
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.product-check {
+  position: relative;
+  cursor: pointer;
+}
+.product-check input { position: absolute; opacity: 0; pointer-events: none; }
+.product-check span {
+  display: block;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  transition: all 0.2s;
+  background: var(--cream);
+}
+.product-check:hover span { border-color: var(--ink-mute); }
+.product-check input:checked + span {
+  background: var(--terracotta);
+  color: var(--cream);
+  border-color: var(--terracotta);
+}
+
+.commit-actions {
+  margin-top: 2rem;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+.commit-actions .status {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--sage);
+  letter-spacing: 0.08em;
+}
+.btn-primary {
+  padding: 1rem 1.8rem;
+  background: var(--ink);
+  color: var(--cream);
+  border: none;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+.btn-primary:hover { background: var(--terracotta); transform: translateY(-2px); }
+.btn-ghost {
+  padding: 1rem 1.5rem;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+.btn-ghost:hover { background: var(--ink); color: var(--cream); }
+
+.commit-accountability {
+  margin-top: 2rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--terracotta-deep);
+  text-align: center;
+}
+
+/* ========= CADENCE / ROADMAP ========= */
+#cadence { background: var(--cream-deep); }
+.cadence-timeline {
+  margin-top: 3.5rem;
+  position: relative;
+  padding: 2rem 0;
+  max-width: var(--max-content);
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+}
+.cadence-line {
+  position: absolute;
+  top: 50%; left: 0; right: 0;
+  height: 2px;
+  background: var(--line);
+}
+.cadence-stops {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+}
+@media (max-width: 800px) { .cadence-stops { grid-template-columns: 1fr; } }
+.cadence-stop {
+  background: var(--cream-card);
+  padding: 1.5rem 1.2rem;
+  border-radius: 4px;
+  position: relative;
+  border-top: 3px solid var(--terracotta);
+}
+.cadence-stop:nth-child(2) { border-top-color: var(--sage); }
+.cadence-stop:nth-child(3) { border-top-color: var(--gold); }
+.cadence-stop:nth-child(4) { border-top-color: var(--terracotta-deep); }
+.cadence-stop:nth-child(5) { border-top-color: var(--ink); }
+.cadence-stop .when {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  color: var(--terracotta);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+.cadence-stop .what {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--ink);
+  line-height: 1.3;
+  font-weight: 500;
+}
+.cadence-stop .detail {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  margin-top: 0.6rem;
+  line-height: 1.4;
+}
+
+/* ========= PULSE COMPARISON (closing) ========= */
+.pulse-compare {
+  margin-top: 2.5rem;
+  padding: 2rem;
+  background: var(--cream-card);
+  border-radius: 6px;
+  border: 1px solid var(--line-soft);
+}
+.compare-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+.compare-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 0.8rem;
+}
+.compare-row .tag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-mute);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  min-width: 60px;
+}
+.compare-row .avg {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--ink);
+  font-style: italic;
+  min-width: 40px;
+  text-align: right;
+}
+.compare-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.4rem;
+  height: 44px;
+}
+.compare-bars .b {
+  flex: 1;
+  background: var(--terracotta-soft);
+  border-radius: 2px 2px 0 0;
+  min-height: 2px;
+  transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.compare-row.closing .compare-bars .b { background: var(--terracotta); }
+
+/* ========= FINAL CLOSING ========= */
+#close {
+  background: var(--ink);
+  color: var(--cream);
+  text-align: center;
+}
+.close-moment {
+  max-width: var(--max-content);
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+}
+.close-thank {
+  font-family: var(--font-display);
+  font-size: clamp(6rem, 16vw, 16rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--cream);
+  font-variation-settings: "opsz" 144, "SOFT" 60;
+  margin: 0;
+}
+.close-thank em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--gold);
+}
+#close .eyebrow { color: var(--gold-soft); justify-content: center; }
+#close .eyebrow::before { background: var(--gold-soft); }
+.close-text {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.8rem, 3.2vw, 2.8rem);
+  line-height: 1.3;
+  max-width: 22ch;
+  margin: 2.5rem auto;
+  color: var(--cream);
+  font-weight: 400;
+}
+.close-text em { color: var(--gold); }
+.close-sig {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(247, 240, 227, 0.2);
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ========= APPENDICES ========= */
+#appendix-a, #appendix-b {
+  background: var(--cream);
+  padding-top: 5rem;
+  padding-bottom: 4rem;
+  min-height: auto;
+}
+.appendix-header {
+  max-width: var(--max-content);
+  margin: 0 auto 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.appendix-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 400;
+  color: var(--ink);
+  font-style: italic;
+}
+.print-btn {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.7rem 1.2rem;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.print-btn:hover { background: var(--ink); color: var(--cream); }
+
+/* ========= TOAST ========= */
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background: var(--ink);
+  color: var(--cream);
+  padding: 1rem 1.5rem;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 100;
+  pointer-events: none;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+/* ========= KEYBOARD HINT ========= */
+.kb-hint {
+  position: fixed;
+  bottom: 1.5rem;
+  right: var(--pad-x);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--ink-mute);
+  z-index: 40;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+.kb-hint kbd {
+  display: inline-block;
+  padding: 0.15rem 0.4rem;
+  background: var(--cream-card);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  margin: 0 0.1rem;
+}
+
+/* ========= RESPONSIVE ========= */
+@media (max-width: 800px) {
+  .side-nav { display: none; }
+  .nav-toggle { display: flex; }
+  .chrome-top { padding: 1rem; }
+  .chrome-title { font-size: 0.8rem; }
+  .kb-hint { display: none; }
+}
+
+/* ========= PRINT ========= */
+@media print {
+  body { background: #fff; color: #000; }
+  .chrome-top, .side-nav, .nav-toggle, .controls, .kb-hint, .toast, .progress-bar { display: none !important; }
+  section { min-height: auto; page-break-inside: avoid; padding: 2rem; }
+  body.print-only section:not(.print-this) { display: none; }
+  body.print-only section.print-this { display: block; }
+}
+</style>
+</head>
+<body>
+
+<!-- PROGRESS BAR -->
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+<!-- TOP CHROME -->
+<div class="chrome-top">
+  <div class="chrome-title">Activating <span>25% Mobility</span></div>
+  <div class="phase-indicator" id="phaseIndicator">00:00 · Welcome</div>
+</div>
+
+<!-- SIDE NAV DOTS -->
+<nav class="side-nav" id="sideNav" aria-label="Workshop sections"></nav>
+
+<!-- KEYBOARD HINT -->
+<div class="kb-hint">
+  <kbd>←</kbd> <kbd>→</kbd> navigate &nbsp; <kbd>F</kbd> fullscreen
+</div>
+
+<!-- BOTTOM CONTROLS -->
+<div class="controls">
+  <button class="ctrl-btn" onclick="prevSection()" title="Previous (←)">‹</button>
+  <button class="ctrl-btn" onclick="nextSection()" title="Next (→)">›</button>
+  <button class="ctrl-btn" onclick="toggleFullscreen()" title="Fullscreen (F)">⛶</button>
+</div>
+
+<main>
+
+<!-- ========================================== -->
+<!-- 1. WELCOME COVER                            -->
+<!-- ========================================== -->
+<section id="welcome" data-phase="Welcome" data-clock="00:00">
+  <div class="cover-layout">
+    <div class="cover-meta">
+      <span>HRD Workshop</span>
+      <span>20 April 2026</span>
+      <span>Three hours together</span>
+    </div>
+    <h1 class="display">Activating <em>25%</em><br>Mobility.</h1>
+    <p class="cover-sub">A collective decision to move from a central target into shared ownership, and from a pool of talent into talent in motion.</p>
+    <div class="cover-footer">
+      <div class="cover-credits">
+        <strong>Facilitated by</strong>
+        Sezen &amp; Nese
+      </div>
+      <a href="#flow" class="btn-begin" onclick="goToSection(1); return false;">
+        Begin <span class="arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================== -->
+<!-- 2. FLOW / TIMELINE                          -->
+<!-- ========================================== -->
+<section id="flow" data-phase="Flow" data-clock="">
+  <div class="flow-wrap">
+    <div class="eyebrow">Three hours · Five phases</div>
+    <h2 class="display">The shape of our <em>time together</em>.</h2>
+
+    <div class="flow-timeline" role="navigation" aria-label="Workshop timeline">
+      <button class="flow-block opening" onclick="goTo('opening')">
+        <div class="phase-num">01</div>
+        <div class="phase-name">Opening</div>
+        <div class="phase-time">20 min · 00:00 → 00:20</div>
+      </button>
+      <button class="flow-block part1" onclick="goTo('pitch-setup')">
+        <div class="phase-num">02</div>
+        <div class="phase-name">Pitch &amp; Prioritise</div>
+        <div class="phase-time">65 min · 00:20 → 01:25</div>
+      </button>
+      <button class="flow-block break" onclick="goTo('break')">
+        <div class="phase-num">03</div>
+        <div class="phase-name">Break</div>
+        <div class="phase-time">10 min</div>
+      </button>
+      <button class="flow-block part2" onclick="goTo('groups')">
+        <div class="phase-num">04</div>
+        <div class="phase-name">Ideas to Action</div>
+        <div class="phase-time">70 min · 01:35 → 02:45</div>
+      </button>
+      <button class="flow-block close" onclick="goTo('commitment')">
+        <div class="phase-num">05</div>
+        <div class="phase-name">Closure</div>
+        <div class="phase-time">15 min</div>
+      </button>
+    </div>
+
+    <div class="flow-legend">
+      <div class="flow-legend-item">
+        <div class="num">01 · OPENING</div>
+        <div class="title">Starting together.</div>
+        <div class="desc">A welcome, a brief pulse check, and a shared way to think about the 25% target.</div>
+      </div>
+      <div class="flow-legend-item">
+        <div class="num">02 · PITCH &amp; PRIORITISE</div>
+        <div class="title">Ideas on the floor.</div>
+        <div class="desc">Each of us pitches one idea for mobility. We then vote together on the top five to carry forward.</div>
+      </div>
+      <div class="flow-legend-item">
+        <div class="num">03 · BREAK</div>
+        <div class="title">A pause.</div>
+        <div class="desc">Ten minutes to breathe, refresh, and reconnect.</div>
+      </div>
+      <div class="flow-legend-item">
+        <div class="num">04 · IDEAS TO ACTION</div>
+        <div class="title">Making it concrete.</div>
+        <div class="desc">In small groups, we turn the top five ideas into plans with clear owners and real next steps.</div>
+      </div>
+      <div class="flow-legend-item">
+        <div class="num">05 · CLOSURE</div>
+        <div class="title">What we take with us.</div>
+        <div class="desc">Two personal commitments each, the cadence ahead, and a closing pulse.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================== -->
+<!-- 3. OPENING — RECOGNITION                    -->
+<!-- ========================================== -->
+<section id="opening" data-phase="Opening · 0–5 min" data-clock="00:00">
+  <div class="opening-moment">
+    <div class="eyebrow">Opening · Welcome</div>
+
+    <h1 class="thank-you">Thank <em>you</em>.</h1>
+
+    <div class="opening-body">
+      <div class="opening-stat">
+        <div class="stat-big">85<sup>+</sup></div>
+        <div class="stat-label">Future Ready talents</div>
+        <div class="stat-sub">built together, across every country and business unit in this room</div>
+      </div>
+
+      <div class="opening-pivot">
+        <p>What we do with them <em>from today</em> is what defines this programme.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================== -->
+<!-- 4. PULSE CHECK — OPENING                    -->
+<!-- ========================================== -->
+<section id="pulse-1" data-phase="Opening · 5–10 min" data-clock="00:05">
+  <div class="pulse-wrap">
+    <div class="eyebrow">Pulse check · Show me</div>
+    <h2 class="pulse-question">How committed do I personally feel to <em>25% mobility</em> being achieved in my business unit by 31 December 2026?</h2>
+
+    <div class="pulse-scale" id="pulseScale1">
+      <button class="pulse-btn" data-value="1" onclick="addPulse('opening',1)">
+        <span class="count">0</span>
+        <div class="num">1</div>
+        <div class="label">Not yet</div>
+      </button>
+      <button class="pulse-btn" data-value="2" onclick="addPulse('opening',2)">
+        <span class="count">0</span>
+        <div class="num">2</div>
+        <div class="label">Hesitant</div>
+      </button>
+      <button class="pulse-btn" data-value="3" onclick="addPulse('opening',3)">
+        <span class="count">0</span>
+        <div class="num">3</div>
+        <div class="label">Neutral</div>
+      </button>
+      <button class="pulse-btn" data-value="4" onclick="addPulse('opening',4)">
+        <span class="count">0</span>
+        <div class="num">4</div>
+        <div class="label">Committed</div>
+      </button>
+      <button class="pulse-btn" data-value="5" onclick="addPulse('opening',5)">
+        <span class="count">0</span>
+        <div class="num">5</div>
+        <div class="label">All in</div>
+      </button>
+    </div>
+
+    <div class="pulse-bars" id="pulseBars1">
+      <div class="pulse-bar" data-bar="1"><div class="label">1</div></div>
+      <div class="pulse-bar" data-bar="2"><div class="label">2</div></div>
+      <div class="pulse-bar" data-bar="3"><div class="label">3</div></div>
+      <div class="pulse-bar" data-bar="4"><div class="label">4</div></div>
+      <div class="pulse-bar" data-bar="5"><div class="label">5</div></div>
+    </div>
+
+    <div class="pulse-meta">
+      <div class="pulse-stats">
+        Total: <strong id="pulseTotal1">0</strong> · Average: <strong id="pulseAvg1">—</strong>
+      </div>
+      <button class="btn-subtle" onclick="resetPulse('opening')">Reset</button>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================== -->
+<!-- 4b. SCAFFOLDING REFRESHER                   -->
+<!-- ========================================== -->
+<section id="foundation" data-phase="Opening · Foundation" data-clock="00:10">
+  <div class="foundation-wrap">
+    <div class="eyebrow">What we've already built</div>
+    <h2 class="display">The <em>foundation</em> is in place.</h2>
+    <p class="lede" style="margin-top: 1.5rem;">Six products, released or going live this year. Today is about activating them, making it real in our daily work.</p>
+
+    <div class="foundation-grid">
+      <div class="foundation-card">
+        <div class="fc-num">01 · LIVE</div>
+        <div class="fc-name">Internal recruitment guideline</div>
+        <div class="fc-desc">An internal-first approach to filling roles, with clear process and expectations.</div>
+      </div>
+      <div class="foundation-card">
+        <div class="fc-num">02 · LIVE</div>
+        <div class="fc-name">Mentor-sponsor circles</div>
+        <div class="fc-desc">Executive sponsorship circles pairing senior leaders with Future Ready talents.</div>
+      </div>
+      <div class="foundation-card">
+        <div class="fc-num">03 · LIVE</div>
+        <div class="fc-name">PDP communications</div>
+        <div class="fc-desc">Structured guidance and templates for meaningful personal development plans.</div>
+      </div>
+      <div class="foundation-card">
+        <div class="fc-num">04 · LIVE</div>
+        <div class="fc-name">Development pathway booklets</div>
+        <div class="fc-desc">Visible, shareable career pathways across key leadership tracks.</div>
+      </div>
+      <div class="foundation-card soon">
+        <div class="fc-badge">Goes live September 2026</div>
+        <div class="fc-num">05 · IN DESIGN</div>
+        <div class="fc-name">LEAD 3 programme</div>
+        <div class="fc-desc">Third cohort of our flagship leadership development programme, in design now.</div>
+      </div>
+      <div class="foundation-card soon">
+        <div class="fc-badge">Goes live June 2026</div>
+        <div class="fc-num">06 · SOON</div>
+        <div class="fc-name">Cultural training</div>
+        <div class="fc-desc">Cross-cultural fluency to support international moves and inclusive leadership.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================== -->
+<!-- 5. THE REFRAME (dark one-slide moment)      -->
+<!-- ========================================== -->
+<section id="reframe" data-phase="Opening · 12–17 min" data-clock="00:12">
+  <div class="reframe-wrap">
+    <div class="eyebrow">The reframe</div>
+    <h2 class="display" style="color: var(--cream);">Three things to <em style="color: var(--gold);">hold onto</em>.</h2>
+
+    <div class="reframe-points">
+      <div class="reframe-point">
+        <div class="reframe-num">01</div>
+        <div class="reframe-headline">25% is not a flow.<br><em>It&rsquo;s a pulse.</em></div>
+        <div class="reframe-body">Twenty-five percent of the pool moving in any direction. Within a business unit. Across business units. Across countries. STA, LTA, gig, a new role. Evidence that we operate as one organisation.</div>
+      </div>
+      <div class="reframe-point">
+        <div class="reframe-num">02</div>
+        <div class="reframe-headline">It&rsquo;s <em>two-way</em><br>by design.</div>
+        <div class="reframe-body">Mobility grows the talent and grows the organisation. The talent builds capability, exposure, and confidence. The organisation builds resilience, cross-BU fluency, and its next generation of leaders. Both sides gain, or the design is broken.</div>
+      </div>
+      <div class="reframe-point">
+        <div class="reframe-num">03</div>
+        <div class="reframe-headline">We already have<br>the <em>scaffolding</em>.</div>
+        <div class="reframe-body">Internal recruitment guidelines. Mentor-sponsor circles. Personal development plans. Pathway booklets. LEAD 3. Cultural training. Six pieces, already built.</div>
+      </div>
+    </div>
+
+    <div class="reframe-closer">&ldquo;These are the rails. Today is about putting the train on them.&rdquo;</div>
+  </div>
+</section>
+
+<!-- ========================================== -->
+<!-- 6. STAKES & GROUND RULES                    -->
+<!-- ========================================== -->
+<section id="stakes" data-phase="Opening · 17–20 min" data-clock="00:17">
+  <div class="pulse-wrap">
+    <div class="eyebrow">In pairs · Two minutes each</div>
+    <h2 class="display">Before we go further.</h2>
+
+    <div class="two-question">
+      <div class="question-card">
+        <div class="q-num">Question one</div>
+        <div class="q-text">If we hit 25% by <strong>31 December 2026</strong>, what is genuinely better in your business unit?</div>
+      </div>
+      <div class="question-card soft">
+        <div class="q-num">Question two</div>
+        <div class="q-text">If we don&rsquo;t, what have we actually <em>lost</em>?</div>
+      </div>
+    </div>
+
+    <div class="ground-rules">
+      <div class="ground-rule" data-num="01">Ideas on the table.</div>
+      <div class="ground-rule" data-num="02">Disagreement is welcome; silence is not.</div>
+      <div class="ground-rule" data-num="03">Every idea gets captured, even ones we don&rsquo;t pick today.</div>
+      <div class="ground-rule" data-num="04">We leave with names, not roles.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================== -->
+<!-- 7. PITCH SETUP — four questions             -->
+<!-- ========================================== -->
+<section id="pitch-setup" data-phase="Part 1 · 20–25 min" data-clock="00:20">
+  <div class="pulse-wrap">
+    <div class="eyebrow">Part 1 · Pitch &amp; prioritise</div>
+    <h2 class="display">Your <em>three minutes</em>.</h2>
+    <p class="lede" style="margin-top: 1.5rem;">Each of you prepared one idea to increase international mobility. Now you pitch it. Three minutes, firm. Answer these four questions.</p>
+
+    <div class="pitch-grid">
+      <div class="pitch-q">
+        <div class="big-num">1</div>
+        <div class="text">In one sentence, what is your idea?</div>
+      </div>
+      <div class="pitch-q">
+        <div class="big-num">2</div>
+        <div class="text">What specific mobility problem does it solve?</div>
+      </div>
+      <div class="pitch-q">
+        <div class="big-num">3</div>
+        <div class="text">Why would another business unit adopt it?</div>
+      </div>
+      <div class="pitch-q">
+        <div class="big-num">4</div>
+        <div class="text">What would you need to scale it across the organisation?</div>
+      </div>
+    </div>
+
+    <div class="pitch-instructions" style="justify-content: flex-end;">
+      <a href="#pitches" class="btn-begin" onclick="goTo('pitches'); return false;">Start the timer <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================== -->
+<!-- 8. LIVE PITCH TIMER                         -->
+<!-- ========================================== -->
+<section id="pitches" data-phase="Part 1 · 25–70 min" data-clock="00:25">
+  <div class="timer-stage">
+    <div class="eyebrow">Live · Three minutes each</div>
+
+    <div class="pitch-progress">
+      Pitch <span class="current" id="pitchCurrent">1</span>
+    </div>
+
+    <div class="mega-timer" id="pitchTimer">03:00</div>
+
+    <div class="timer-bar"><div class="timer-bar-fill" id="pitchBar"></div></div>
+
+    <div class="timer-controls">
+      <button class="timer-btn" id="pitchStart" onclick="togglePitchTimer()">Start</button>
+      <button class="timer-btn ghost" onclick="resetPitchTimer()">Reset 3:00</button>
+      <button class="timer-btn accent" onclick="nextPitch()">Next pitcher →</button>
+    </div>
+
+    <div class="timer-presets">
+      <button class="preset-btn active" onclick="setPitchDuration(180, this)">3:00</button>
+      <button class="preset-btn" onclick="setPitchDuration(120, this)">2:00</button>
+      <button class="preset-btn" onclick="setPitchDuration(240, this)">4:00</button>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================== -->
+<!-- 9. VOTING                                   -->
+<!-- ========================================== -->
+<section id="voting" data-phase="Part 1 · 70–80 min" data-clock="01:10">
+  <div class="vote-stage">
+    <div class="eyebrow">Ten minutes · Dot vote</div>
+    <h2 class="display">You each have <em>three dots</em>.</h2>
+
+    <div class="vote-dots">
+      <div class="vote-dot"></div>
+      <div class="vote-dot"></div>
+      <div class="vote-dot"></div>
+    </div>
+
+    <p class="lede" style="margin: 0 auto;">Vote for the ideas you&rsquo;d <em>personally help bring to life</em>. The ones you would put your energy behind.</p>
+
+    <div class="vote-rules">
+      <div class="vote-rule">
+        <div class="n">Rule one</div>
+        <div class="t">You cannot vote for your own idea.</div>
+      </div>
+      <div class="vote-rule">
+        <div class="n">Rule two</div>
+        <div class="t">You can stack multiple dots on one idea if you really believe in it.</div>
+      </div>
+      <div class="vote-rule">
+        <div class="n">Rule three</div>
+        <div class="t">Vote for what you would commit effort to, not what sounds clever.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================== -->
+<!-- 10. TOP FIVE CAPTURE                        -->
+<!-- ========================================== -->
+<section id="top-five" data-phase="Part 1 · 80–85 min" data-clock="01:20">
+  <div class="pulse-wrap">
+    <div class="eyebrow">Reveal &amp; capture</div>
+    <h2 class="display">The <em>five</em> we carry forward.</h2>
+    <p class="lede" style="margin-top: 1.5rem;">Type them in. The other ten go to the parking lot. They don&rsquo;t die, they come back in the Q3 sync. Nothing surfaced today gets lost.</p>
+
+    <div class="top-five-capture">
+      <div class="top-five-row">
+        <div class="tf-num">1</div>
+        <input type="text" id="topIdea1" placeholder="Winning idea one…" oninput="saveTopFive()">
+      </div>
+      <div class="top-five-row">
+        <div class="tf-num">2</div>
+        <input type="text" id="topIdea2" placeholder="Winning idea two…" oninput="saveTopFive()">
+      </div>
+      <div class="top-five-row">
+        <div class="tf-num">3</div>
+        <input type="text" id="topIdea3" placeholder="Winning idea three…" oninput="saveTopFive()">
+      </div>
+      <div class="top-five-row">
+        <div class="tf-num">4</div>
+        <input type="text" id="topIdea4" placeholder="Winning idea four…" oninput="saveTopFive()">
+      </div>
+      <div class="top-five-row">
+        <div class="tf-num">5</div>
+        <input type="text" id="topIdea5" placeholder="Winning idea five…" oninput="saveTopFive()">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================== -->
+<!-- 11. BREAK                                   -->
+<!-- ========================================== -->
+<section id="break" data-phase="Break · 85–95 min" data-clock="01:25">
+  <div class="break-content">
+    <div class="eyebrow">Ten minutes</div>
+    <div class="break-timer" id="breakTimer">10:00</div>
+    <p class="break-note">Ten minutes to breathe, refresh, and reconnect. See you back here shortly.</p>
+    <div class="timer-controls" style="margin-top: 3rem;">
+      <button class="timer-btn" id="breakStart" onclick="toggleBreakTimer()">Start break</button>
+      <button class="timer-btn ghost" onclick="resetBreakTimer()">Reset 10:00</button>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================== -->
+<!-- 12. GROUPS SETUP                            -->
+<!-- ========================================== -->
+<section id="groups" data-phase="Part 2 · 95–100 min" data-clock="01:35">
+  <div class="pulse-wrap">
+    <div class="eyebrow">Part 2 · Ideas to action</div>
+    <h2 class="display">Five mixed groups, <em>forty minutes</em>.</h2>
+
+    <div class="groups-grid" id="groupsGrid">
+      <div class="group-card"><div class="g-num">Group 01</div><div class="g-idea" data-idea="1">—</div></div>
+      <div class="group-card"><div class="g-num">Group 02</div><div class="g-idea" data-idea="2">—</div></div>
+      <div class="group-card"><div class="g-num">Group 03</div><div class="g-idea" data-idea="3">—</div></div>
+      <div class="group-card"><div class="g-num">Group 04</div><div class="g-idea" data-idea="4">—</div></div>
+      <div class="group-card"><div class="g-num">Group 05</div><div class="g-idea" data-idea="5">—</div></div>
+    </div>
+
+    <div class="group-setup">
+      <div class="setup-rule"><strong>Composition</strong>Three per group. Mixed by design. Pre-assigned, not self-sorted.</div>
+      <div class="setup-rule"><strong>Facilitation</strong>The original pitcher joins their group but does not lead it. Pick a different facilitator so the idea belongs to everyone.</div>
+      <div class="setup-rule"><strong>Clock</strong>Forty minutes of work, then four minutes to present. Report-backs end when the timer does.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================== -->
+<!-- 13. SIX QUESTIONS WORKSHEET                 -->
+<!-- ========================================== -->
+<section id="worksheet" data-phase="Part 2 · 100–140 min" data-clock="01:40">
+  <div class="worksheet-head">
+    <div>
+      <div class="eyebrow">The six questions</div>
+      <h2 class="display" style="font-size: clamp(2.2rem, 5vw, 4rem);">Make it <em>concrete</em>.</h2>
+    </div>
+    <button class="print-btn" onclick="printSection('worksheet')">Print worksheet</button>
+  </div>
+
+  <div class="ws-grid">
+    <div class="ws-card">
+      <div class="n">1</div>
+      <div class="t">End-state picture</div>
+      <div class="p">If this idea works, what is concretely true by December 2026? Write it as a headline.</div>
+      <div class="tip">e.g. &ldquo;Every open senior role is reviewed against the Future Ready pool before going external.&rdquo;</div>
+    </div>
+    <div class="ws-card">
+      <div class="n">2</div>
+      <div class="t">First 90 days</div>
+      <div class="p">What are the three actions between now and end of July 2026? Who does each? By when?</div>
+    </div>
+    <div class="ws-card">
+      <div class="n">3</div>
+      <div class="t">Named accountable HRD</div>
+      <div class="p">Who is the single accountable HRD across the organisation? One name, not a committee.</div>
+    </div>
+    <div class="ws-card">
+      <div class="n">4</div>
+      <div class="t">Integration with what we have</div>
+      <div class="p">Which released products does this idea use, strengthen, or expose gaps in? Be specific.</div>
+      <div class="tip">Internal recruitment · Mentor circles · PDPs · Pathway booklets · LEAD 3 · Cultural training</div>
+    </div>
+    <div class="ws-card">
+      <div class="n">5</div>
+      <div class="t">What Dutch BUs get, what International BUs get</div>
+      <div class="p">Name one tangible benefit for each. If you can&rsquo;t name both, the idea has a design problem. Flag it.</div>
+    </div>
+    <div class="ws-card">
+      <div class="n">6</div>
+      <div class="t">What would kill this?</div>
+      <div class="p">Name the two most likely reasons this fails to scale. What early signal tells us it is failing?</div>
+    </div>
+  </div>
+
+  <div style="max-width: var(--max-content); margin: 3rem auto 0; display: flex; justify-content: center;">
+    <div class="timer-stage" style="max-width: 600px;">
+      <div class="pitch-progress">Group work timer</div>
+      <div class="mega-timer" id="groupTimer" style="font-size: clamp(5rem, 12vw, 10rem);">40:00</div>
+      <div class="timer-controls">
+        <button class="timer-btn" id="groupStart" onclick="toggleGroupTimer()">Start 40 min</button>
+        <button class="timer-btn ghost" onclick="resetGroupTimer()">Reset</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================== -->
+<!-- 14. REPORT BACK                             -->
+<!-- ========================================== -->
+<section id="report" data-phase="Part 2 · 140–160 min" data-clock="02:20">
+  <div class="timer-stage">
+    <div class="eyebrow">Report back · Four minutes each</div>
+
+    <div class="pitch-progress">
+      Group <span class="current" id="reportCurrent">1</span> of <span>5</span>
+    </div>
+
+    <div class="mega-timer" id="reportTimer">04:00</div>
+    <div class="timer-bar"><div class="timer-bar-fill" id="reportBar"></div></div>
+
+    <div class="timer-controls">
+      <button class="timer-btn" id="reportStart" onclick="toggleReportTimer()">Start</button>
+      <button class="timer-btn ghost" onclick="resetReportTimer()">Reset 4:00</button>
+      <button class="timer-btn accent" onclick="nextReport()">Next group →</button>
+    </div>
+
+    <div class="vote-rules" style="margin-top: 3rem; max-width: 1000px;">
+      <div class="vote-rule"><div class="n">REPORT</div><div class="t">Headline end-state</div></div>
+      <div class="vote-rule"><div class="n">REPORT</div><div class="t">Named accountable HRD</div></div>
+      <div class="vote-rule"><div class="n">REPORT</div><div class="t">Three 90-day actions</div></div>
+      <div class="vote-rule"><div class="n">REPORT</div><div class="t">Products it leverages</div></div>
+      <div class="vote-rule"><div class="n">REPORT</div><div class="t">Biggest risk</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================== -->
+<!-- 15. INTEGRATION MOMENT                      -->
+<!-- ========================================== -->
+<section id="integration" data-phase="Part 2 · 160–165 min" data-clock="02:40">
+  <div class="integration-wrap">
+    <div class="eyebrow">Integration · Connect the dots</div>
+    <h2 class="display">These aren&rsquo;t five ideas.<br>They are <em>one operating system</em>.</h2>
+
+    <div class="integration-map">
+      <div class="int-col">
+        <h4>Your five ideas</h4>
+        <ul class="int-list" id="intIdeas">
+          <li>Idea one</li>
+          <li>Idea two</li>
+          <li>Idea three</li>
+          <li>Idea four</li>
+          <li>Idea five</li>
+        </ul>
+      </div>
+      <div class="int-connector">↔</div>
+      <div class="int-col">
+        <h4>What we already have</h4>
+        <ul class="int-list">
+          <li>Internal recruitment guideline</li>
+          <li>Mentor–sponsor circles</li>
+          <li>Personal development plans</li>
+          <li>Development pathway booklets</li>
+          <li>LEAD 3 programme</li>
+          <li>Cultural training</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="integration-closer">&ldquo;We don&rsquo;t need more. We need to activate what we have, and these five ideas are how.&rdquo;</p>
+  </div>
+</section>
+
+<!-- ========================================== -->
+<!-- 16. COMMITMENT CARD (interactive, shareable)-->
+<!-- ========================================== -->
+<section id="commitment" data-phase="Closure · 165–172 min" data-clock="02:45">
+  <div class="commit-wrap">
+    <div class="eyebrow">Personal commitment · The most important seven minutes</div>
+    <h2 class="display">My <em>two commitments</em>.</h2>
+
+    <form class="commit-form" onsubmit="return false;" id="commitForm">
+      <div class="form-row">
+        <div class="field">
+          <label for="commitName">Name</label>
+          <input type="text" id="commitName" placeholder="Your name" oninput="saveCommitment()">
+        </div>
+        <div class="field">
+          <label for="commitBU">Business unit</label>
+          <input type="text" id="commitBU" placeholder="e.g. Netherlands retail, Türkiye, Spain…" oninput="saveCommitment()">
+        </div>
+      </div>
+
+      <div class="commit-section">
+        <h4>By end of May 2026, I will…</h4>
+        <div class="hint">One specific action to make 25% real in my BU. Name a person, a date, or a number.</div>
+        <div class="field">
+          <textarea id="commit1" placeholder="e.g. By 15 May, I will have a mobility 1:1 with each of my five pool talents and capture their preferences in Workday." oninput="saveCommitment()"></textarea>
+        </div>
+      </div>
+
+      <div class="commit-section">
+        <h4>Within 30 days, I will personally activate…</h4>
+        <div class="hint">Pick one of the products. Then say how.</div>
+        <div class="product-grid">
+          <label class="product-check"><input type="checkbox" name="product" value="internal-recruitment" onchange="saveCommitment()"><span>Internal recruitment guideline</span></label>
+          <label class="product-check"><input type="checkbox" name="product" value="mentor-circle" onchange="saveCommitment()"><span>Mentor-sponsor circle</span></label>
+          <label class="product-check"><input type="checkbox" name="product" value="pdp" onchange="saveCommitment()"><span>PDP communications</span></label>
+          <label class="product-check"><input type="checkbox" name="product" value="booklets" onchange="saveCommitment()"><span>Pathway booklets</span></label>
+          <label class="product-check"><input type="checkbox" name="product" value="lead3" onchange="saveCommitment()"><span>LEAD 3 programme</span></label>
+          <label class="product-check"><input type="checkbox" name="product" value="cultural" onchange="saveCommitment()"><span>Cultural training</span></label>
+        </div>
+        <div class="field">
+          <textarea id="commit2" placeholder="e.g. I will run a 30-minute internal-first briefing with my leadership team the week of 5 May, using the guideline, and make it the default for our open Hay 17 roles." oninput="saveCommitment()"></textarea>
+        </div>
+      </div>
+
+      <div class="commit-actions">
+        <span class="status" id="commitStatus">Autosaving…</span>
+        <div style="display: flex; gap: 0.8rem; flex-wrap: wrap;">
+          <button type="button" class="btn-ghost" onclick="printSection('commitment')">Print my card</button>
+          <button type="button" class="btn-primary" onclick="copyCommitmentLink()">Copy shareable link</button>
+        </div>
+      </div>
+
+      <div class="commit-accountability">I will be asked about progress at the bi-monthly HRD sync.</div>
+    </form>
+  </div>
+</section>
+
+<!-- ========================================== -->
+<!-- 17. CADENCE & ROADMAP                       -->
+<!-- ========================================== -->
+<section id="cadence" data-phase="Closure · 172–177 min" data-clock="02:52">
+  <div class="pulse-wrap">
+    <div class="eyebrow">How we keep this alive</div>
+    <h2 class="display">A <em>visible</em> cadence.</h2>
+
+    <div class="cadence-timeline">
+      <div class="cadence-stops">
+        <div class="cadence-stop">
+          <div class="when">Mid-May 2026</div>
+          <div class="what">First bi-monthly HRD sync</div>
+          <div class="detail">45 minutes. Standing agenda: mobility count, blockers, wins.</div>
+        </div>
+        <div class="cadence-stop">
+          <div class="when">End of May</div>
+          <div class="what">Scoreboard v1 live</div>
+          <div class="detail">Workday-sourced dashboard. Percentage mobility by BU, updated monthly.</div>
+        </div>
+        <div class="cadence-stop">
+          <div class="when">End of July</div>
+          <div class="what">90-day checkpoint</div>
+          <div class="detail">All five ideas have measurable first actions behind them.</div>
+        </div>
+        <div class="cadence-stop">
+          <div class="when">September</div>
+          <div class="what">Q3 deep-dive</div>
+          <div class="detail">Parked ideas return. Course correct before Q4.</div>
+        </div>
+        <div class="cadence-stop">
+          <div class="when">31 December 2026</div>
+          <div class="what">Target day</div>
+          <div class="detail">25% of the pool in motion. The test we committed to.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================== -->
+<!-- 18. PULSE CHECK — CLOSING                   -->
+<!-- ========================================== -->
+<section id="pulse-2" data-phase="Closure · 177–180 min" data-clock="02:57">
+  <div class="pulse-wrap">
+    <div class="eyebrow">Pulse check · Same question</div>
+    <h2 class="pulse-question">How committed do I personally feel to <em>25% mobility</em> being achieved in my business unit by 31 December 2026?</h2>
+
+    <div class="pulse-scale" id="pulseScale2">
+      <button class="pulse-btn" data-value="1" onclick="addPulse('closing',1)">
+        <span class="count">0</span>
+        <div class="num">1</div>
+        <div class="label">Not yet</div>
+      </button>
+      <button class="pulse-btn" data-value="2" onclick="addPulse('closing',2)">
+        <span class="count">0</span>
+        <div class="num">2</div>
+        <div class="label">Hesitant</div>
+      </button>
+      <button class="pulse-btn" data-value="3" onclick="addPulse('closing',3)">
+        <span class="count">0</span>
+        <div class="num">3</div>
+        <div class="label">Neutral</div>
+      </button>
+      <button class="pulse-btn" data-value="4" onclick="addPulse('closing',4)">
+        <span class="count">0</span>
+        <div class="num">4</div>
+        <div class="label">Committed</div>
+      </button>
+      <button class="pulse-btn" data-value="5" onclick="addPulse('closing',5)">
+        <span class="count">0</span>
+        <div class="num">5</div>
+        <div class="label">All in</div>
+      </button>
+    </div>
+
+    <div class="pulse-bars" id="pulseBars2">
+      <div class="pulse-bar" data-bar="1"><div class="label">1</div></div>
+      <div class="pulse-bar" data-bar="2"><div class="label">2</div></div>
+      <div class="pulse-bar" data-bar="3"><div class="label">3</div></div>
+      <div class="pulse-bar" data-bar="4"><div class="label">4</div></div>
+      <div class="pulse-bar" data-bar="5"><div class="label">5</div></div>
+    </div>
+
+    <div class="pulse-compare">
+      <div class="compare-label">The shift</div>
+      <div class="compare-row">
+        <div class="tag">Opening</div>
+        <div class="compare-bars" id="compareOpen"></div>
+        <div class="avg" id="compareOpenAvg">—</div>
+      </div>
+      <div class="compare-row closing">
+        <div class="tag">Closing</div>
+        <div class="compare-bars" id="compareClose"></div>
+        <div class="avg" id="compareCloseAvg">—</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================== -->
+<!-- 19. CLOSE                                   -->
+<!-- ========================================== -->
+<section id="close" data-phase="End · 180 min" data-clock="03:00">
+  <div class="close-moment">
+    <h1 class="close-thank">Thank <em>you</em>.</h1>
+  </div>
+</section>
+
+<!-- ========================================== -->
+<!-- APPENDIX A: WORKSHEET (print view)          -->
+<!-- ========================================== -->
+<section id="appendix-a" style="min-height: auto;">
+  <div class="appendix-header">
+    <div>
+      <div class="eyebrow">Appendix A</div>
+      <div class="appendix-title">Six-question worksheet · printable</div>
+    </div>
+    <button class="print-btn" onclick="printSection('appendix-a')">Print this page</button>
+  </div>
+  <div class="ws-grid" style="max-width: var(--max-content); margin: 0 auto;">
+    <!-- Duplicate of worksheet cards for print -->
+    <div class="ws-card"><div class="n">1</div><div class="t">End-state picture</div><div class="p">If this idea works, what is concretely true by December 2026? Write it as a headline.</div></div>
+    <div class="ws-card"><div class="n">2</div><div class="t">First 90 days</div><div class="p">Three actions between now and end of July 2026. Names. Dates.</div></div>
+    <div class="ws-card"><div class="n">3</div><div class="t">Named accountable HRD</div><div class="p">One person, across the organisation. Not a committee.</div></div>
+    <div class="ws-card"><div class="n">4</div><div class="t">Integration with what we have</div><div class="p">Which of the six released products does this use, strengthen, or expose?</div></div>
+    <div class="ws-card"><div class="n">5</div><div class="t">What each side gets</div><div class="p">One tangible benefit for Dutch BUs, one for International. If you can&rsquo;t name both, flag it.</div></div>
+    <div class="ws-card"><div class="n">6</div><div class="t">What would kill this?</div><div class="p">Two likely failure modes. Early warning signal.</div></div>
+  </div>
+</section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ======================================================
+// NAVIGATION
+// ======================================================
+const sections = Array.from(document.querySelectorAll('main > section'));
+let currentIdx = 0;
+
+function buildSideNav() {
+  const nav = document.getElementById('sideNav');
+  sections.forEach((s, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'nav-dot';
+    btn.setAttribute('aria-label', s.dataset.phase || s.id);
+    const lbl = document.createElement('span');
+    lbl.className = 'label';
+    lbl.textContent = s.dataset.phase || s.id;
+    btn.appendChild(lbl);
+    btn.addEventListener('click', () => goToSection(i));
+    nav.appendChild(btn);
+  });
+  updateActiveNav();
+}
+
+function updateActiveNav() {
+  document.querySelectorAll('.nav-dot').forEach((d, i) => {
+    d.classList.toggle('active', i === currentIdx);
+  });
+  const phaseText = sections[currentIdx].dataset.phase || '';
+  const clock = sections[currentIdx].dataset.clock || '';
+  document.getElementById('phaseIndicator').textContent = clock ? `${clock} · ${phaseText}` : phaseText;
+  const progress = ((currentIdx) / (sections.length - 1)) * 100;
+  document.getElementById('progressFill').style.width = progress + '%';
+}
+
+function goToSection(idx) {
+  if (idx < 0 || idx >= sections.length) return;
+  currentIdx = idx;
+  sections[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+  updateActiveNav();
+}
+function goTo(id) {
+  const idx = sections.findIndex(s => s.id === id);
+  if (idx >= 0) goToSection(idx);
+}
+function nextSection() { if (currentIdx < sections.length - 1) goToSection(currentIdx + 1); }
+function prevSection() { if (currentIdx > 0) goToSection(currentIdx - 1); }
+
+// Detect which section is in view on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting && entry.intersectionRatio > 0.5) {
+      const idx = sections.indexOf(entry.target);
+      if (idx >= 0 && idx !== currentIdx) {
+        currentIdx = idx;
+        updateActiveNav();
+      }
+    }
+  });
+}, { threshold: [0.5] });
+sections.forEach(s => observer.observe(s));
+
+// Keyboard nav
+document.addEventListener('keydown', (e) => {
+  if (e.target.matches('input, textarea')) return;
+  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSection(); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); prevSection(); }
+  else if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFullscreen(); }
+});
+
+function toggleFullscreen() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+  else document.exitFullscreen();
+}
+
+// ======================================================
+// PULSE CHECK (temperature)
+// ======================================================
+const pulseData = { opening: {1:0,2:0,3:0,4:0,5:0}, closing: {1:0,2:0,3:0,4:0,5:0} };
+
+function loadPulse() {
+  const saved = localStorage.getItem('pulseData');
+  if (saved) {
+    try {
+      const parsed = JSON.parse(saved);
+      Object.assign(pulseData.opening, parsed.opening || {});
+      Object.assign(pulseData.closing, parsed.closing || {});
+      ['opening','closing'].forEach(phase => renderPulse(phase));
+      renderCompare();
+    } catch(e) {}
+  }
+}
+
+function addPulse(phase, value) {
+  pulseData[phase][value]++;
+  const scaleId = phase === 'opening' ? 'pulseScale1' : 'pulseScale2';
+  const btn = document.querySelector(`#${scaleId} [data-value="${value}"]`);
+  btn.classList.add('just-clicked');
+  setTimeout(() => btn.classList.remove('just-clicked'), 400);
+  renderPulse(phase);
+  if (phase === 'closing') renderCompare();
+  localStorage.setItem('pulseData', JSON.stringify(pulseData));
+}
+
+function resetPulse(phase) {
+  if (!confirm(`Reset the ${phase} pulse check?`)) return;
+  pulseData[phase] = {1:0,2:0,3:0,4:0,5:0};
+  renderPulse(phase);
+  if (phase === 'closing' || phase === 'opening') renderCompare();
+  localStorage.setItem('pulseData', JSON.stringify(pulseData));
+}
+
+function renderPulse(phase) {
+  const scaleId = phase === 'opening' ? 'pulseScale1' : 'pulseScale2';
+  const barsId = phase === 'opening' ? 'pulseBars1' : 'pulseBars2';
+  const totalId = phase === 'opening' ? 'pulseTotal1' : null;
+  const avgId = phase === 'opening' ? 'pulseAvg1' : null;
+  const data = pulseData[phase];
+  const total = Object.values(data).reduce((a,b)=>a+b, 0);
+  const max = Math.max(...Object.values(data), 1);
+
+  for (let v = 1; v <= 5; v++) {
+    const btn = document.querySelector(`#${scaleId} [data-value="${v}"]`);
+    if (btn) {
+      const countEl = btn.querySelector('.count');
+      countEl.textContent = data[v];
+      btn.classList.toggle('has-votes', data[v] > 0);
+    }
+    const bar = document.querySelector(`#${barsId} [data-bar="${v}"]`);
+    if (bar) bar.style.height = `${(data[v] / max) * 100}%`;
+  }
+
+  if (totalId) document.getElementById(totalId).textContent = total;
+  if (avgId) {
+    const avg = total === 0 ? '—' : (Object.entries(data).reduce((s, [v, c]) => s + v * c, 0) / total).toFixed(1);
+    document.getElementById(avgId).textContent = avg;
+  }
+}
+
+function renderCompare() {
+  ['opening','closing'].forEach(phase => {
+    const data = pulseData[phase];
+    const total = Object.values(data).reduce((a,b)=>a+b, 0);
+    const max = Math.max(...Object.values(data), 1);
+    const containerId = phase === 'opening' ? 'compareOpen' : 'compareClose';
+    const avgId = phase === 'opening' ? 'compareOpenAvg' : 'compareCloseAvg';
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    container.innerHTML = '';
+    for (let v = 1; v <= 5; v++) {
+      const b = document.createElement('div');
+      b.className = 'b';
+      b.style.height = `${(data[v] / max) * 100}%`;
+      container.appendChild(b);
+    }
+    const avg = total === 0 ? '—' : (Object.entries(data).reduce((s, [v, c]) => s + v * c, 0) / total).toFixed(1);
+    document.getElementById(avgId).textContent = avg;
+  });
+}
+
+// ======================================================
+// PITCH TIMER
+// ======================================================
+let pitchDuration = 180, pitchRemaining = 180, pitchInterval = null, pitchNum = 1;
+
+function loadPitchState() {
+  const saved = localStorage.getItem('pitchNum');
+  if (saved) pitchNum = parseInt(saved) || 1;
+  document.getElementById('pitchCurrent').textContent = pitchNum;
+}
+
+function formatTime(s) {
+  const m = Math.floor(s / 60), sec = s % 60;
+  return `${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+}
+
+function renderPitchTimer() {
+  const el = document.getElementById('pitchTimer');
+  el.textContent = formatTime(Math.max(0, pitchRemaining));
+  el.classList.toggle('warning', pitchRemaining <= 60 && pitchRemaining > 15);
+  el.classList.toggle('critical', pitchRemaining <= 15 && pitchRemaining > 0);
+  el.classList.toggle('done', pitchRemaining <= 0);
+  const bar = document.getElementById('pitchBar');
+  if (bar) bar.style.transform = `scaleX(${Math.max(0, pitchRemaining) / pitchDuration})`;
+}
+
+function togglePitchTimer() {
+  const btn = document.getElementById('pitchStart');
+  if (pitchInterval) {
+    clearInterval(pitchInterval);
+    pitchInterval = null;
+    btn.textContent = 'Resume';
+  } else {
+    btn.textContent = 'Pause';
+    pitchInterval = setInterval(() => {
+      pitchRemaining--;
+      renderPitchTimer();
+      if (pitchRemaining <= 0) {
+        clearInterval(pitchInterval);
+        pitchInterval = null;
+        btn.textContent = 'Start';
+        toast('Time is up. Cut them off.');
+      }
+    }, 1000);
+  }
+}
+
+function resetPitchTimer() {
+  clearInterval(pitchInterval); pitchInterval = null;
+  pitchRemaining = pitchDuration;
+  document.getElementById('pitchStart').textContent = 'Start';
+  renderPitchTimer();
+}
+
+function setPitchDuration(sec, btn) {
+  pitchDuration = sec;
+  resetPitchTimer();
+  document.querySelectorAll('#pitches .preset-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+
+function nextPitch() {
+  pitchNum = pitchNum + 1;
+  localStorage.setItem('pitchNum', pitchNum);
+  document.getElementById('pitchCurrent').textContent = pitchNum;
+  resetPitchTimer();
+  togglePitchTimer();
+}
+
+// ======================================================
+// BREAK TIMER
+// ======================================================
+let breakRemaining = 600, breakInterval = null;
+function renderBreakTimer() { document.getElementById('breakTimer').textContent = formatTime(Math.max(0, breakRemaining)); }
+function toggleBreakTimer() {
+  const btn = document.getElementById('breakStart');
+  if (breakInterval) { clearInterval(breakInterval); breakInterval = null; btn.textContent = 'Resume'; }
+  else {
+    btn.textContent = 'Pause';
+    breakInterval = setInterval(() => {
+      breakRemaining--;
+      renderBreakTimer();
+      if (breakRemaining <= 0) {
+        clearInterval(breakInterval); breakInterval = null;
+        btn.textContent = 'Start break';
+        toast('Break over. Call them back.');
+      }
+    }, 1000);
+  }
+}
+function resetBreakTimer() { clearInterval(breakInterval); breakInterval = null; breakRemaining = 600; document.getElementById('breakStart').textContent = 'Start break'; renderBreakTimer(); }
+
+// ======================================================
+// GROUP TIMER (40 min)
+// ======================================================
+let groupRemaining = 2400, groupInterval = null;
+function renderGroupTimer() {
+  const el = document.getElementById('groupTimer');
+  el.textContent = formatTime(Math.max(0, groupRemaining));
+  el.classList.toggle('warning', groupRemaining <= 300 && groupRemaining > 60);
+  el.classList.toggle('critical', groupRemaining <= 60 && groupRemaining > 0);
+}
+function toggleGroupTimer() {
+  const btn = document.getElementById('groupStart');
+  if (groupInterval) { clearInterval(groupInterval); groupInterval = null; btn.textContent = 'Resume'; }
+  else {
+    btn.textContent = 'Pause';
+    groupInterval = setInterval(() => {
+      groupRemaining--;
+      renderGroupTimer();
+      if (groupRemaining <= 0) {
+        clearInterval(groupInterval); groupInterval = null;
+        btn.textContent = 'Start 40 min';
+        toast('Forty minutes is up. Bring them back.');
+      }
+    }, 1000);
+  }
+}
+function resetGroupTimer() { clearInterval(groupInterval); groupInterval = null; groupRemaining = 2400; document.getElementById('groupStart').textContent = 'Start 40 min'; renderGroupTimer(); }
+
+// ======================================================
+// REPORT TIMER (4 min × 5 groups)
+// ======================================================
+let reportDuration = 240, reportRemaining = 240, reportInterval = null, reportNum = 1;
+function renderReportTimer() {
+  const el = document.getElementById('reportTimer');
+  el.textContent = formatTime(Math.max(0, reportRemaining));
+  el.classList.toggle('warning', reportRemaining <= 60 && reportRemaining > 15);
+  el.classList.toggle('critical', reportRemaining <= 15 && reportRemaining > 0);
+  const bar = document.getElementById('reportBar');
+  if (bar) bar.style.transform = `scaleX(${Math.max(0, reportRemaining) / reportDuration})`;
+}
+function toggleReportTimer() {
+  const btn = document.getElementById('reportStart');
+  if (reportInterval) { clearInterval(reportInterval); reportInterval = null; btn.textContent = 'Resume'; }
+  else {
+    btn.textContent = 'Pause';
+    reportInterval = setInterval(() => {
+      reportRemaining--;
+      renderReportTimer();
+      if (reportRemaining <= 0) {
+        clearInterval(reportInterval); reportInterval = null;
+        btn.textContent = 'Start';
+        toast('Four minutes. Cut them off.');
+      }
+    }, 1000);
+  }
+}
+function resetReportTimer() { clearInterval(reportInterval); reportInterval = null; reportRemaining = reportDuration; document.getElementById('reportStart').textContent = 'Start'; renderReportTimer(); }
+function nextReport() {
+  reportNum = Math.min(5, reportNum + 1);
+  document.getElementById('reportCurrent').textContent = reportNum;
+  resetReportTimer();
+  toggleReportTimer();
+}
+
+// ======================================================
+// TOP FIVE CAPTURE (syncs with group cards & integration)
+// ======================================================
+function saveTopFive() {
+  const ideas = [];
+  for (let i = 1; i <= 5; i++) {
+    const val = document.getElementById(`topIdea${i}`).value.trim();
+    ideas.push(val);
+    const gCard = document.querySelector(`[data-idea="${i}"]`);
+    if (gCard) gCard.textContent = val || '—';
+  }
+  localStorage.setItem('topIdeas', JSON.stringify(ideas));
+  const intList = document.getElementById('intIdeas');
+  if (intList) {
+    intList.innerHTML = '';
+    ideas.forEach((idea, i) => {
+      const li = document.createElement('li');
+      li.textContent = idea || `Idea ${i+1}`;
+      intList.appendChild(li);
+    });
+  }
+}
+
+function loadTopFive() {
+  const saved = localStorage.getItem('topIdeas');
+  if (!saved) return;
+  try {
+    const ideas = JSON.parse(saved);
+    ideas.forEach((val, i) => {
+      const input = document.getElementById(`topIdea${i+1}`);
+      if (input) input.value = val;
+    });
+    saveTopFive();
+  } catch(e) {}
+}
+
+// ======================================================
+// COMMITMENT CARD
+// ======================================================
+function saveCommitment() {
+  const products = Array.from(document.querySelectorAll('input[name="product"]:checked')).map(p => p.value);
+  const data = {
+    name: document.getElementById('commitName').value,
+    bu: document.getElementById('commitBU').value,
+    c1: document.getElementById('commit1').value,
+    c2: document.getElementById('commit2').value,
+    products: products
+  };
+  localStorage.setItem('commitment', JSON.stringify(data));
+  const status = document.getElementById('commitStatus');
+  status.textContent = '✓ Saved';
+  setTimeout(() => status.textContent = 'Autosaving…', 1200);
+}
+
+function loadCommitment() {
+  const saved = localStorage.getItem('commitment');
+  if (!saved) return;
+  try {
+    const d = JSON.parse(saved);
+    document.getElementById('commitName').value = d.name || '';
+    document.getElementById('commitBU').value = d.bu || '';
+    document.getElementById('commit1').value = d.c1 || '';
+    document.getElementById('commit2').value = d.c2 || '';
+    (d.products || []).forEach(p => {
+      const el = document.querySelector(`input[name="product"][value="${p}"]`);
+      if (el) el.checked = true;
+    });
+  } catch(e) {}
+}
+
+function copyCommitmentLink() {
+  const url = window.location.origin + window.location.pathname + '#commitment';
+  navigator.clipboard.writeText(url).then(() => {
+    toast('Link copied. Share with talents.');
+  }, () => {
+    toast('Link: ' + url);
+  });
+}
+
+// ======================================================
+// PRINT
+// ======================================================
+function printSection(id) {
+  document.body.classList.add('print-only');
+  document.querySelectorAll('section').forEach(s => s.classList.remove('print-this'));
+  const sec = document.getElementById(id);
+  if (sec) sec.classList.add('print-this');
+  setTimeout(() => {
+    window.print();
+    setTimeout(() => document.body.classList.remove('print-only'), 200);
+  }, 100);
+}
+
+// ======================================================
+// TOAST
+// ======================================================
+let toastTimeout;
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ======================================================
+// INIT
+// ======================================================
+window.addEventListener('DOMContentLoaded', () => {
+  buildSideNav();
+  loadPulse();
+  loadPitchState();
+  loadTopFive();
+  loadCommitment();
+  renderPitchTimer();
+  renderBreakTimer();
+  renderGroupTimer();
+  renderReportTimer();
+
+  // Deep link
+  if (window.location.hash) {
+    const id = window.location.hash.slice(1);
+    setTimeout(() => goTo(id), 200);
+  }
+});
+</script>
+
+</body>
+</html>
